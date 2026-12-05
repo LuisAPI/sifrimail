@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, FlatList, ActivityIndicator } from 'react-native';
 import axios from 'axios';
-import Constants from 'expo-constants';
 
 import { Text, View } from '@/components/Themed';
+
+// Base API path. On Netlify, /api/* is redirected to /.netlify/functions/*.
+// Locally, run a dev proxy to forward /api to your backend.
+const API_BASE = "/api";
 
 const Inbox = ({ grantId }: { grantId: string }) => { // Pass grant_id as a prop
   const [emails, setEmails] = useState<any[]>([]);
@@ -15,10 +18,8 @@ const Inbox = ({ grantId }: { grantId: string }) => { // Pass grant_id as a prop
     setError(null);
 
     try {
-      const API_URL = Constants.expoConfig?.extra?.apiUrl; // Access API_URL safely
-
-      // Fetch and classify emails using the API_URL
-      const emailResponse = await axios.get(`${API_URL}/nylas/recent-emails`, {
+      // Fetch emails via Netlify Functions
+      const emailResponse = await axios.get(`${API_BASE}/nylas/recent-threads`, {
         headers: {
           Authorization: `Bearer ${grantId}`, // Include grant_id
         },
@@ -26,9 +27,9 @@ const Inbox = ({ grantId }: { grantId: string }) => { // Pass grant_id as a prop
 
       const fetchedEmails = emailResponse.data;
 
-      // Classify emails
+      // Classify emails via Netlify Functions
       const classificationResponse = await axios.post(
-        `${API_URL}/classify-emails`,
+        `${API_BASE}/classify-emails`,
         {
           emails: fetchedEmails.map((email: any) => email.snippet), // Pass only snippets to classify
         },

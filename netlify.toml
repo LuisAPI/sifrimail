@@ -1,11 +1,16 @@
 [build]
   functions = "netlify/functions"
+  command = "npx expo export --platform web"
+  publish = "dist"
 
 [build.environment]
   # Python version for Netlify Functions
   PYTHON_VERSION = "3.11"
   # Allowed CORS origin for API responses (set to your Netlify site URL in production)
   ALLOWED_CORS_ORIGIN = "https://sifrimail.netlify.app"
+
+[functions]
+  directory = "netlify/functions"
 
 # Redirect frontend API routes to Netlify Functions (internal rewrite, status 200)
 # so the browser sees same-origin requests and no CORS issues arise.
@@ -42,6 +47,11 @@
 [[redirects]]
   from = "/render_html"
   to = "/.netlify/functions/render_html"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
   status = 200
 
 # Catch-all: serve the Expo web app for any other route (SPA fallback)
