@@ -60,6 +60,13 @@ test("recent threads proxies query parameters and authenticates with Nylas", asy
   assert.equal(upstreamUrl.searchParams.get("in"), "INBOX");
   assert.equal(upstreamUrl.searchParams.get("limit"), "5");
   assert.equal(upstreamHeaders.Authorization, "Bearer test-api-key");
+
+  await recentThreads(
+    new Request("https://example.test/api/nylas/recent-threads", {
+      headers: { Authorization: "Bearer caller-token" },
+    })
+  );
+  assert.equal(upstreamUrl.searchParams.has("page_token"), false);
 });
 
 test("classify emails preserves categories and rejects malformed input", async () => {

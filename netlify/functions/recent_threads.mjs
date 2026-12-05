@@ -45,8 +45,11 @@ export default async function handler(request) {
   const params = new URLSearchParams({
     limit: "5",
     in: requestUrl.searchParams.get("folderID") || "INBOX",
-    page_token: requestUrl.searchParams.get("page") || "",
   });
+  const pageToken = requestUrl.searchParams.get("page");
+  if (pageToken) {
+    params.set("page_token", pageToken);
+  }
   const apiUri = (
     process.env.NYLAS_API_URI || "https://api.us.nylas.com"
   ).replace(/\/+$/, "");
