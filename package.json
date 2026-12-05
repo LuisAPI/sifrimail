@@ -7,6 +7,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "test:netlify": "node --test tests/netlify-functions.test.mjs",
     "test": "jest --watchAll"
   },
   "jest": {
