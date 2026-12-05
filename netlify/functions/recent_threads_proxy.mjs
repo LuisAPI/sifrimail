@@ -42,9 +42,7 @@ export default async function handler(request) {
   }
 
   const requestUrl = new URL(request.url);
-  const params = new URLSearchParams({
-    limit: "5",
-  });
+  const params = new URLSearchParams();
   const folderId = requestUrl.searchParams.get("folderID");
   if (folderId) {
     params.set("in", folderId);

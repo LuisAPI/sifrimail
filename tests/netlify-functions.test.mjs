@@ -58,7 +58,6 @@ test("recent threads proxies query parameters and authenticates with Nylas", asy
   assert.equal(upstreamUrl.pathname, "/v3/grants/grant%20id/threads");
   assert.equal(upstreamUrl.searchParams.get("page_token"), "next");
   assert.equal(upstreamUrl.searchParams.get("in"), "INBOX");
-  assert.equal(upstreamUrl.searchParams.get("limit"), "5");
   assert.equal(upstreamHeaders.Authorization, "Bearer test-api-key");
 
   await recentThreads(
@@ -68,6 +67,7 @@ test("recent threads proxies query parameters and authenticates with Nylas", asy
   );
   assert.equal(upstreamUrl.searchParams.has("page_token"), false);
   assert.equal(upstreamUrl.searchParams.has("in"), false);
+  assert.equal(upstreamUrl.searchParams.has("limit"), false);
 });
 
 test("classify emails preserves categories and rejects malformed input", async () => {
