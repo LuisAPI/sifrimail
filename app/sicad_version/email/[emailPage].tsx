@@ -2,7 +2,10 @@ import { View, Text, SafeAreaView, FlatList, ActivityIndicator, StyleSheet } fro
 import React, { useEffect, useState } from 'react'
 import { useLocalSearchParams } from 'expo-router'
 import { ScrollView } from 'react-native'
+import Constants from 'expo-constants'
 import EmailItem from '@/components/sicad_components/EmailItem'
+
+const API_URL = Constants.expoConfig?.extra?.apiUrl;
 
 // Takes a ThreadID from previous stack and runs it
 
@@ -16,7 +19,7 @@ const EmailPage = () => {
         setLoading(true);
 
         try {
-          const response = await fetch(`http://127.0.0.1:5000/nylas/get-thread?id=${threadID}`);
+          const response = await fetch(`${API_URL}/nylas/get-thread?id=${threadID}`);
           const json = await response.json();
           setThread(json[0].message_ids)
         } catch (error) {

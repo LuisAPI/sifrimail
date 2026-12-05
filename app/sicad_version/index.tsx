@@ -3,8 +3,11 @@ import { View, Text, StyleSheet, FlatList, ActivityIndicator } from 'react-nativ
 import { ScrollView } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Link, router } from 'expo-router';
+import Constants from 'expo-constants';
 import EmailPreview from '@/components/sicad_components/EmailPreview';
 import SearchBar from '@/components/sicad_components/SearchBar';
+
+const API_URL = Constants.expoConfig?.extra?.apiUrl;
 
 const HomePage = () => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -18,7 +21,7 @@ const HomePage = () => {
       setLoadScroll(true);
       
         try {
-          const response = await fetch(`http://127.0.0.1:5000/nylas/recent-threads?page=${pageToken}`);
+          const response = await fetch(`${API_URL}/nylas/recent-threads?page=${pageToken}`);
           const json = await response.json();
           setData((prevData): any => [...prevData, ...json[0]]); // Set the fetched data
           setPageToken(json[2]);

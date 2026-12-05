@@ -15,7 +15,7 @@ load_dotenv()
 
 nylas_config = {
     "client_id": os.getenv("NYLAS_CLIENT_ID"),
-    "callback_uri": "http://127.0.0.1:5000/oauth/exchange",
+    "callback_uri": os.getenv("OAUTH_CALLBACK_URI", "http://127.0.0.1:5000/oauth/exchange"),
     "api_key": os.getenv("NYLAS_API_KEY"),
     "api_uri": os.getenv("NYLAS_API_URI"),
     "grant_id": os.getenv("NYLAS_GRANT_ID"), # Nylas gives back an auth id after a user authenticate with an account

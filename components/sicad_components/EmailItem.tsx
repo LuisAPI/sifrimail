@@ -1,5 +1,8 @@
 import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native'
 import React, { useEffect, useState } from 'react'
+import Constants from 'expo-constants'
+
+const API_URL = Constants.expoConfig?.extra?.apiUrl;
 
 // Will go into a FlatList
 // Key is ID
@@ -49,7 +52,7 @@ const EmailItem = ({messageID}: any) => {
 
     const getEmail = async () => {
         try {
-          const response = await fetch(`http://127.0.0.1:5000/nylas/get-email?id=${messageID}`);
+          const response = await fetch(`${API_URL}/nylas/get-email?id=${messageID}`);
           const json = await response.json();
           setEmail(json[0]); // Set the fetched data
 
