@@ -1,5 +1,14 @@
 import os
+import json
+import logging
 from common import json_response, error_response, get_query_param, NYLAS_CONFIG
+
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+# In-memory store for OAuth exchange results keyed by authorization code.
+# In production, consider replacing with a durable store (KV, DynamoDB, etc.)
+_oauth_exchange_results = {}
 
 
 def handler(event, context):
@@ -18,6 +27,14 @@ def handler(event, context):
         if not code:
             return error_response("Missing authorization code", 400)
 
+        # Replay-safe: if we already exchanged this code, return the cached result
+        if code in _oauth_exchange_results:
+            logger.info("Returning cached OAuth exchange result for code: %s", code[:8])
+            return json_response({
+                "message": "OAuth exchange already completed",
+                "success": True,
+            })
+
         # Exchange the code for a grant using the Nylas client
         from nylas import Client
 
@@ -35,10 +52,16 @@ def handler(event, context):
             }
         )
 
+        # Cache the result keyed by the authorization code for replay safety
+        result = token_response.to_dict() if hasattr(token_response, "to_dict") else str(token_response)
+        _oauth_exchange_results[code] = result
+
+        # Return only a non-sensitive success result; keep tokens server-side
         return json_response({
             "message": "OAuth exchange successful",
-            "token_response": token_response.to_dict() if hasattr(token_response, "to_dict") else str(token_response),
+            "success": True,
         })
 
     except Exception as e:
-        return error_response(str(e))
+        logger.error("OAuth exchange failed: %s", str(e), exc_info=True)
+        return error_response("OAuth exchange failed", 500, exception=e)

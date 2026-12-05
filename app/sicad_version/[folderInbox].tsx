@@ -9,6 +9,7 @@ import EmailPreview from '@/components/sicad_components/EmailPreview';
 import SearchBar from '@/components/sicad_components/SearchBar';
 
 const API_URL = Constants.expoConfig?.extra?.apiUrl;
+const API_ACCESS_TOKEN = Constants.expoConfig?.extra?.apiAccessToken;
 
 const FolderInboxPage = () => {
     const {folderID} = useLocalSearchParams<{folderID: string}>()
@@ -25,7 +26,9 @@ const FolderInboxPage = () => {
       setLoadScroll(true);
       
         try {
-          const response = await fetch(`${API_URL}/nylas/recent-threads?page=${pageToken}&folderID=${folderID}`);
+          const response = await fetch(`${API_URL}/nylas/recent-threads?page=${pageToken}&folderID=${folderID}`, {
+            headers: API_ACCESS_TOKEN ? { Authorization: `Bearer ${API_ACCESS_TOKEN}` } : {},
+          });
           const json = await response.json();
           setData((prevData): any => [...prevData, ...json[0]]); // Set the fetched data
           setPageToken(json[2]);

@@ -7,6 +7,7 @@ import Constants from 'expo-constants';
 import SearchBar from '@/components/sicad_components/SearchBar';
 
 const API_URL = Constants.expoConfig?.extra?.apiUrl;
+const API_ACCESS_TOKEN = Constants.expoConfig?.extra?.apiAccessToken;
 
 // Pull array of folders
 // FlatList it displaying name, referencing folderID
@@ -20,7 +21,9 @@ const FoldersPage = () => {
     
     const getFolders = async () => {
         try {
-          const response = await fetch(`${API_URL}/nylas/get_folders`);
+          const response = await fetch(`${API_URL}/nylas/get_folders`, {
+            headers: API_ACCESS_TOKEN ? { Authorization: `Bearer ${API_ACCESS_TOKEN}` } : {},
+          });
           const json = await response.json();
           setFolders(json[0]);
         } catch (error) {

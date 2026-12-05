@@ -4,6 +4,8 @@
 [build.environment]
   # Python version for Netlify Functions
   PYTHON_VERSION = "3.11"
+  # Allowed CORS origin for API responses (set to your Netlify site URL in production)
+  ALLOWED_CORS_ORIGIN = "https://sifrimail.netlify.app"
 
 # Redirect frontend API routes to Netlify Functions (internal rewrite, status 200)
 # so the browser sees same-origin requests and no CORS issues arise.

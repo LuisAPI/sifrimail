@@ -6,6 +6,7 @@ import Constants from 'expo-constants'
 import EmailItem from '@/components/sicad_components/EmailItem'
 
 const API_URL = Constants.expoConfig?.extra?.apiUrl;
+const API_ACCESS_TOKEN = Constants.expoConfig?.extra?.apiAccessToken;
 
 // Takes a ThreadID from previous stack and runs it
 
@@ -19,7 +20,9 @@ const EmailPage = () => {
         setLoading(true);
 
         try {
-          const response = await fetch(`${API_URL}/nylas/get-thread?id=${threadID}`);
+          const response = await fetch(`${API_URL}/nylas/get-thread?id=${threadID}`, {
+            headers: API_ACCESS_TOKEN ? { Authorization: `Bearer ${API_ACCESS_TOKEN}` } : {},
+          });
           const json = await response.json();
           setThread(json[0].message_ids)
         } catch (error) {

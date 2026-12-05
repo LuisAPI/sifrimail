@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import Constants from 'expo-constants'
 
 const API_URL = Constants.expoConfig?.extra?.apiUrl;
+const API_ACCESS_TOKEN = Constants.expoConfig?.extra?.apiAccessToken;
 
 // Will go into a FlatList
 // Key is ID
@@ -52,7 +53,9 @@ const EmailItem = ({messageID}: any) => {
 
     const getEmail = async () => {
         try {
-          const response = await fetch(`${API_URL}/nylas/get-email?id=${messageID}`);
+          const response = await fetch(`${API_URL}/nylas/get-email?id=${messageID}`, {
+            headers: API_ACCESS_TOKEN ? { Authorization: `Bearer ${API_ACCESS_TOKEN}` } : {},
+          });
           const json = await response.json();
           setEmail(json[0]); // Set the fetched data
 
