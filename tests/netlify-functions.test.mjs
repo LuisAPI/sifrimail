@@ -67,6 +67,7 @@ test("recent threads proxies query parameters and authenticates with Nylas", asy
     })
   );
   assert.equal(upstreamUrl.searchParams.has("page_token"), false);
+  assert.equal(upstreamUrl.searchParams.has("in"), false);
 });
 
 test("classify emails preserves categories and rejects malformed input", async () => {

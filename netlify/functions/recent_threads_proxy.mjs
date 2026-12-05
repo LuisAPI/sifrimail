@@ -44,8 +44,11 @@ export default async function handler(request) {
   const requestUrl = new URL(request.url);
   const params = new URLSearchParams({
     limit: "5",
-    in: requestUrl.searchParams.get("folderID") || "INBOX",
   });
+  const folderId = requestUrl.searchParams.get("folderID");
+  if (folderId) {
+    params.set("in", folderId);
+  }
   const pageToken = requestUrl.searchParams.get("page");
   if (pageToken) {
     params.set("page_token", pageToken);
