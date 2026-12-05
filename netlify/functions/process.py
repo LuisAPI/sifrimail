@@ -1,39 +1,24 @@
-"""Netlify Function: POST /.netlify/functions/process
+from common import json_response, error_response, get_json_body
+from bs4 import BeautifulSoup
+import logging
 
-Processes text data (strips HTML tags) and returns the cleaned text.
-
-Request body (JSON):
-- text: text to process (optional, defaults to "")
-
-Requires environment variables: none
-"""
-
-from __init__ import cors_response, options_response
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
 
 
 def handler(event, context):
+    """Process text by stripping HTML (example endpoint)."""
     if event.get("httpMethod") == "OPTIONS":
-        return options_response()
+        return json_response({}, 200)
 
     try:
-        import json
+        data = get_json_body(event)
+        input_text = data.get("text", "")
 
-        body = event.get("body") or "{}"
-        if isinstance(body, str):
-            data = json.loads(body)
-        else:
-            data = body
+        processed_text = BeautifulSoup(input_text, "html.parser").get_text()
 
-        input_text = data.get("text", "") if isinstance(data, dict) else ""
+        return json_response({"processed_text": processed_text})
 
-        # Strip HTML tags using a simple regex (no BeautifulSoup dependency needed)
-        import re
-
-        processed_text = re.sub(r"<[^>]*>", "", input_text)
-
-        return cors_response({"processed_text": processed_text})
-
-    except ValueError as e:
-        return cors_response({"error": str(e)}, status_code=400)
     except Exception as e:
-        return cors_response({"error": str(e)}, status_code=500)
+        logger.error("Process endpoint failed: %s", str(e), exc_info=True)
+        return error_response(str(e), exception=e)

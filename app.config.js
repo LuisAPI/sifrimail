@@ -36,7 +36,8 @@ export default {
       typedRoutes: true
     },
     extra: {
-      apiUrl: process.env.BACKEND_URL || "http://127.0.0.1:5000"
+      apiUrl: process.env.BACKEND_URL || "http://127.0.0.1:5000",
+      apiAccessToken: process.env.API_ACCESS_TOKEN || "",
     }
   }
 };
