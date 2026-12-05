@@ -16,7 +16,7 @@ const EmailPage = () => {
         setLoading(true);
 
         try {
-          const response = await fetch(`http://127.0.0.1:5000/nylas/get-thread?id=${threadID}`);
+          const response = await fetch(`/api/nylas/get-thread?id=${threadID}`);
           const json = await response.json();
           setThread(json[0].message_ids)
         } catch (error) {

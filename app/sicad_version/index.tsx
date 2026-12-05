@@ -18,7 +18,7 @@ const HomePage = () => {
       setLoadScroll(true);
       
         try {
-          const response = await fetch(`http://127.0.0.1:5000/nylas/recent-threads?page=${pageToken}`);
+          const response = await fetch(`/api/nylas/recent-threads?page=${pageToken}`);
           const json = await response.json();
           setData((prevData): any => [...prevData, ...json[0]]); // Set the fetched data
           setPageToken(json[2]);

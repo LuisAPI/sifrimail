@@ -49,7 +49,7 @@ const EmailItem = ({messageID}: any) => {
 
     const getEmail = async () => {
         try {
-          const response = await fetch(`http://127.0.0.1:5000/nylas/get-email?id=${messageID}`);
+          const response = await fetch(`/api/nylas/get-email?id=${messageID}`);
           const json = await response.json();
           setEmail(json[0]); // Set the fetched data
 

@@ -17,7 +17,7 @@ const FoldersPage = () => {
     
     const getFolders = async () => {
         try {
-          const response = await fetch("http://127.0.0.1:5000/nylas/get_folders");
+          const response = await fetch("/api/nylas/get_folders");
           const json = await response.json();
           setFolders(json[0]);
         } catch (error) {
