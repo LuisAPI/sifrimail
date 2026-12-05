@@ -51,7 +51,12 @@
 
 [[redirects]]
   from = "/api/nylas/recent-threads"
-  to = "/.netlify/functions/recent_threads"
+  to = "/.netlify/functions/recent_threads_proxy"
+  status = 200
+
+[[redirects]]
+  from = "/api/classify-emails"
+  to = "/.netlify/functions/classify_emails_proxy"
   status = 200
 
 [[redirects]]

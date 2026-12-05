@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-import recentThreads from "../netlify/functions/recent_threads.mjs";
-import classifyEmails from "../netlify/functions/classify-emails.mjs";
+import recentThreads from "../netlify/functions/recent_threads_proxy.mjs";
+import classifyEmails from "../netlify/functions/classify_emails_proxy.mjs";
 
 const originalEnv = {
   API_ACCESS_TOKEN: process.env.API_ACCESS_TOKEN,
