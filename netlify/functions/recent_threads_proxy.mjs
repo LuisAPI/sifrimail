@@ -54,9 +54,11 @@ export default async function handler(request) {
   const apiUri = (
     process.env.NYLAS_API_URI || "https://api.us.nylas.com"
   ).replace(/\/+$/, "");
+  const query = params.toString();
+  const queryString = query ? `?${query}` : "";
   const url = `${apiUri}/v3/grants/${encodeURIComponent(
     grantId
-  )}/threads?${params}`;
+  )}/threads${queryString}`;
 
   try {
     const response = await fetch(url, {

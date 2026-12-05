@@ -37,8 +37,10 @@ test("recent threads proxies query parameters and authenticates with Nylas", asy
   delete process.env.API_ACCESS_TOKEN;
 
   let upstreamUrl;
+  let upstreamUrlText;
   let upstreamHeaders;
   globalThis.fetch = async (url, options) => {
+    upstreamUrlText = url;
     upstreamUrl = new URL(url);
     upstreamHeaders = options.headers;
     return new Response('{"data":[]}', {
@@ -68,6 +70,7 @@ test("recent threads proxies query parameters and authenticates with Nylas", asy
   assert.equal(upstreamUrl.searchParams.has("page_token"), false);
   assert.equal(upstreamUrl.searchParams.has("in"), false);
   assert.equal(upstreamUrl.searchParams.has("limit"), false);
+  assert.ok(upstreamUrlText.endsWith("/threads"));
 });
 
 test("classify emails preserves categories and rejects malformed input", async () => {
